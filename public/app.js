@@ -957,20 +957,27 @@ async function renderCourtQr(courtId) {
     const court = await requestJson(`/api/courts/${encodeURIComponent(courtId)}?display=court`);
     currentCourtJoinToken = court.joinToken;
   }
-  let controllerUrl = new URL(`/controller/${encodeURIComponent(courtId)}`, location.href).toString();
+  const controllerPath = `/controller/${encodeURIComponent(courtId)}`;
+  let controllerUrl = new URL(controllerPath, location.origin).toString();
 
-  try {
-    const network = await requestJson("/api/network");
-    const address = (network.addresses || [])[0];
-    if (address) {
-      controllerUrl = `http://${address}:${network.port}/controller/${encodeURIComponent(courtId)}`;
+  if (isLocalHost(location.hostname)) {
+    try {
+      const network = await requestJson("/api/network");
+      const address = (network.addresses || [])[0];
+      if (address) {
+        controllerUrl = `http://${address}:${network.port}${controllerPath}`;
+      }
+    } catch {
+      // The current URL still works when both devices can reach this host.
     }
-  } catch {
-    // The current URL still works when both devices can reach this host.
   }
 
   controllerUrl = `${controllerUrl}?join=${encodeURIComponent(currentCourtJoinToken)}`;
   qrCode.src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(controllerUrl)}`;
+}
+
+function isLocalHost(hostname) {
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
 }
 
 function showCourtScoreboard(mode) {
