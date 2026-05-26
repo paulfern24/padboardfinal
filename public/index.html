@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071019" />
+    <title>PadBoard</title>
+    <link rel="icon" href="/padboard-mark.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="screen-view" class="app-shell hidden">
+      <section class="hero">
+        <div>
+          <img class="brand-logo hero-logo" src="/padboard-logo.svg" alt="PadBoard" />
+          <h1 id="hero-title">Marcador de padel com comando no smartwatch</h1>
+          <p id="hero-subtitle" class="subtitle">Controla os pontos no Android watch, mostra a pontuacao no notebook/tablet e guarda clips dos ultimos 30 segundos.</p>
+        </div>
+        <div class="match-card">
+          <label>
+            Equipa A
+            <input id="team-a-input" value="Equipa A" autocomplete="off" />
+          </label>
+          <label>
+            Equipa B
+            <input id="team-b-input" value="Equipa B" autocomplete="off" />
+          </label>
+          <button id="create-match-button" class="primary">Criar partida</button>
+          <a id="tablet-mode-link" class="mode-link" href="/tablet">Abrir modo tablet</a>
+        </div>
+      </section>
+
+      <section id="match-area" class="grid hidden">
+        <div class="scoreboard panel">
+          <div class="score-header">
+            <div>
+              <p class="eyebrow">Partida</p>
+              <h2 id="match-code">----</h2>
+            </div>
+            <div class="score-tools">
+              <span id="connection-status" class="status">A ligar...</span>
+              <button id="presentation-toggle-button" class="compact-button">Modo jogo</button>
+            </div>
+          </div>
+
+          <div class="teams">
+            <article class="team">
+              <p id="team-a-name">Equipa A</p>
+              <strong id="score-a">0</strong>
+              <span>Pontos</span>
+            </article>
+            <article class="team">
+              <p id="team-b-name">Equipa B</p>
+              <strong id="score-b">0</strong>
+              <span>Pontos</span>
+            </article>
+          </div>
+
+          <div class="sets">
+            <div>
+              <span>Jogos</span>
+              <strong id="games-score">0 - 0</strong>
+            </div>
+            <div>
+              <span>Sets</span>
+              <strong id="sets-score">0 - 0</strong>
+            </div>
+            <div>
+              <span>Estado</span>
+              <strong id="game-status">Em jogo</strong>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button data-point="a">+ Ponto A</button>
+            <button data-point="b">+ Ponto B</button>
+            <button id="undo-button">Desfazer</button>
+            <button id="reset-button" class="danger">Reiniciar</button>
+          </div>
+
+          <div id="completed-sets" class="completed-sets"></div>
+        </div>
+
+        <aside class="panel watch-panel">
+          <p class="eyebrow">Smartwatch</p>
+          <h2>Comando remoto</h2>
+          <p>Abre este link no smartwatch Android. Se estiveres no notebook em localhost, usa o link de rede local.</p>
+          <div id="watch-links" class="links"></div>
+          <img id="qr-code" class="qr hidden" alt="QR Code para abrir o comando no smartwatch" />
+        </aside>
+
+        <section class="panel video-panel">
+          <div class="video-header">
+            <div>
+              <p class="eyebrow">Video e GoPro</p>
+              <h2>Camera opcional e momentos</h2>
+            </div>
+            <span id="video-status" class="status">Camara parada</span>
+          </div>
+
+          <div class="camera-controls">
+            <label>
+              Camera do tablet ou camera reconhecida
+              <select id="camera-select"></select>
+            </label>
+            <button id="refresh-cameras-button">Procurar cameras</button>
+            <button id="start-camera-button" class="primary">Ligar camera</button>
+            <button id="stop-camera-button">Parar</button>
+            <button id="save-clip-button">Guardar destaque</button>
+          </div>
+
+          <video id="camera-preview" autoplay muted playsinline></video>
+          <p class="hint">Se ligares uma camera reconhecida pelo tablet, a app guarda clip e tempo. Sem camera ativa, guarda apenas os tempos para cortar depois a gravacao da GoPro.</p>
+          <div class="moment-controls">
+            <button id="save-moment-button" class="primary">Guardar apenas tempo</button>
+            <button id="export-moments-button">Exportar CSV</button>
+          </div>
+          <p id="remote-help" class="hint">Comando Bluetooth/teclado: 1/A/Seta esquerda = ponto A, 2/B/Seta direita = ponto B, Enter/Espaco/M = guardar destaque, Backspace/U = desfazer.</p>
+          <div id="moment-status" class="moment-status"></div>
+          <div id="moment-list" class="moment-list"></div>
+          <div id="clip-list" class="clip-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <main id="court-view" class="court-shell hidden">
+      <section id="court-waiting" class="court-waiting">
+        <img id="court-waiting-logo" class="brand-logo court-waiting-logo" src="/padboard-logo.svg" alt="PadBoard" />
+        <h1 id="court-title">Court 1</h1>
+        <p id="court-waiting-subtitle" class="subtitle">Le o QR code para ligar o telemovel e preparar o marcador.</p>
+        <img id="court-qr-code" class="court-qr" alt="QR Code para ligar o telemovel ao campo" />
+        <span id="court-waiting-status" class="status">A preparar campo...</span>
+      </section>
+
+      <section id="court-scoreboard" class="court-scoreboard hidden">
+        <header class="court-score-header">
+          <div class="court-score-brand">
+            <img id="court-live-logo" class="brand-logo court-live-logo" src="/padboard-logo.svg" alt="PadBoard" />
+            <p class="eyebrow" id="court-score-label">Court 1</p>
+            <h1 id="court-match-code">----</h1>
+          </div>
+          <div class="court-meta">
+            <span id="court-timer" class="court-timer">00:00</span>
+            <span id="court-controller-status" class="status ok">Controller ligado</span>
+          </div>
+        </header>
+
+        <div class="court-teams">
+          <article id="court-team-a-card" class="court-team">
+            <p id="court-team-a-name">Equipa A</p>
+            <strong id="court-score-a">0</strong>
+          </article>
+          <article id="court-team-b-card" class="court-team">
+            <p id="court-team-b-name">Equipa B</p>
+            <strong id="court-score-b">0</strong>
+          </article>
+        </div>
+
+        <div class="court-sets">
+          <div>
+            <span id="court-games-label">Jogos</span>
+            <strong id="court-games-score">0 - 0</strong>
+          </div>
+          <div>
+            <span id="court-sets-label">Sets</span>
+            <strong id="court-sets-score">0 - 0</strong>
+          </div>
+          <div>
+            <span id="court-status-label">Estado</span>
+            <strong id="court-game-status">Em jogo</strong>
+          </div>
+        </div>
+
+        <div id="court-replay-flash" class="court-replay-flash hidden">Replay guardado</div>
+        <div id="court-winner-banner" class="court-winner-banner hidden">
+          <p id="court-winner-title">Partida terminada</p>
+          <h2>WINNER</h2>
+          <strong id="court-winner-name">Equipa A</strong>
+          <span id="court-winner-score">Sets 0 - 0</span>
+        </div>
+      </section>
+    </main>
+
+    <main id="controller-view" class="controller-shell hidden">
+      <section id="controller-blocked" class="controller-card controller-ended hidden">
+        <img class="brand-logo controller-ended-logo" src="/padboard-logo.svg" alt="PadBoard" />
+        <h1 id="controller-blocked-title">Acesso bloqueado</h1>
+        <p id="controller-blocked-message">Este campo ja esta ligado a outro telemovel.</p>
+      </section>
+
+      <section id="controller-language" class="controller-card">
+        <p id="controller-language-eyebrow" class="eyebrow">Idioma</p>
+        <h1 id="controller-language-court-title">Court 1</h1>
+        <p id="controller-language-subtitle" class="controller-score-summary">Escolhe o idioma da partida.</p>
+        <div class="language-grid">
+          <button data-language="pt" class="language-button">Português</button>
+          <button data-language="en" class="language-button">English</button>
+          <button data-language="es" class="language-button">Español</button>
+          <button data-language="fr" class="language-button">Français</button>
+        </div>
+        <p id="controller-language-status" class="hint"></p>
+      </section>
+
+      <section id="controller-setup" class="controller-card hidden">
+        <p id="controller-setup-eyebrow" class="eyebrow">Preparar partida</p>
+        <h1 id="controller-setup-court-title">Court 1</h1>
+        <p id="controller-setup-subtitle" class="controller-score-summary">Define as equipas e o formato antes de escolher o comando.</p>
+        <div class="team-name-editor">
+          <label>
+            <span id="controller-team-a-label">Equipa A</span>
+            <input id="controller-team-a-input" value="Equipa A" autocomplete="off" />
+          </label>
+          <label>
+            <span id="controller-team-b-label">Equipa B</span>
+            <input id="controller-team-b-input" value="Equipa B" autocomplete="off" />
+          </label>
+          <label class="match-format-label">
+            <span id="controller-format-label">Formato da partida</span>
+            <select id="controller-max-sets-select">
+              <option value="1">Melhor de 1 set</option>
+              <option value="3" selected>Melhor de 3 sets</option>
+              <option value="5">Melhor de 5 sets</option>
+            </select>
+          </label>
+          <button id="controller-continue-setup" class="name-save-button">Continuar</button>
+        </div>
+        <p id="controller-setup-status" class="hint"></p>
+      </section>
+
+      <section id="controller-choice" class="controller-card hidden">
+        <p class="eyebrow">Controller</p>
+        <h1 id="controller-court-title">Court 1</h1>
+        <p id="controller-intro">Escolhe como queres controlar o marcador.</p>
+        <button id="phone-control-button" class="primary">Usar telemovel como comando</button>
+        <button id="bluetooth-control-button">Usar pulseira Bluetooth</button>
+        <p id="controller-choice-status" class="hint"></p>
+      </section>
+
+      <section id="controller-pad" class="controller-card hidden">
+        <div class="controller-topbar">
+          <div>
+            <p class="eyebrow" id="controller-mode-label">Telemovel</p>
+            <h1 id="controller-match-code">----</h1>
+          </div>
+          <span id="controller-connection-status" class="status ok">Ligado</span>
+        </div>
+        <p id="controller-score-summary" class="controller-score-summary">A ligar...</p>
+        <div id="apple-watch-panel" class="apple-watch-panel">
+          <div>
+            <strong>Apple Watch</strong>
+            <span>Abre este comando compacto no relogio.</span>
+          </div>
+          <img id="apple-watch-qr" class="apple-watch-qr" alt="QR para abrir comando no Apple Watch" />
+          <a id="apple-watch-link" target="_blank" rel="noreferrer">Abrir comando</a>
+        </div>
+        <div id="controller-camera-panel" class="controller-camera-panel">
+          <div class="controller-camera-header">
+            <div>
+              <strong>Highlights</strong>
+              <span id="controller-camera-status">Camara desligada</span>
+            </div>
+            <div class="controller-camera-actions">
+              <button id="controller-start-camera">Ligar camara</button>
+              <button id="controller-stop-camera">Parar</button>
+            </div>
+          </div>
+          <video id="controller-camera-preview" class="controller-camera-preview" autoplay muted playsinline></video>
+          <p class="hint">Com a camara ligada, cada Replay guarda automaticamente os ultimos 15 segundos.</p>
+          <div id="controller-highlight-list" class="controller-highlight-list"></div>
+        </div>
+        <div id="controller-winner-message" class="controller-winner-message hidden"></div>
+        <div id="bluetooth-help" class="bluetooth-help hidden">
+          <strong id="bluetooth-help-title">Pulseira em modo teste.</strong>
+          <span id="bluetooth-help-text">Emparelha a pulseira nas definicoes Bluetooth do telemovel e usa botoes que enviem teclas/volume. A app tambem aceita os botoes abaixo.</span>
+        </div>
+        <div class="controller-buttons">
+          <button data-controller-point="a" class="controller-button team-a">Ponto A</button>
+          <button data-controller-point="b" class="controller-button team-b">Ponto B</button>
+          <button id="controller-replay" class="controller-button replay">Replay</button>
+          <button id="controller-undo" class="controller-button muted">Desfazer</button>
+        </div>
+        <button id="controller-end-match" class="hold-button">Pressionar 3s para encerrar partida</button>
+        <p id="controller-feedback" class="watch-feedback"></p>
+      </section>
+
+      <section id="controller-ended" class="controller-card controller-ended hidden">
+        <img class="brand-logo controller-ended-logo" src="/padboard-logo.svg" alt="PadBoard" />
+        <h1 id="controller-ended-title">Partida encerrada</h1>
+        <p id="controller-ended-message">Le de novo o QR code no ecrã do campo se quiseres começar uma nova partida.</p>
+      </section>
+    </main>
+
+    <main id="watch-view" class="watch-shell hidden">
+      <p class="eyebrow">PadBoard</p>
+      <h1 id="watch-match-code">----</h1>
+      <p id="watch-score">A ligar...</p>
+      <div class="watch-buttons">
+        <button data-watch-point="a" class="watch-button team-a">A+</button>
+        <button data-watch-point="b" class="watch-button team-b">B+</button>
+        <button id="watch-save-clip" class="watch-button clip">R</button>
+        <button id="watch-undo" class="watch-button muted">U</button>
+      </div>
+      <p id="watch-feedback" class="watch-feedback"></p>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

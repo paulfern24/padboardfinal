@@ -1,0 +1,17 @@
+{
+  "name": "PadBoard",
+  "short_name": "PadBoard",
+  "description": "Marcador digital de padel com QR code, telemovel e pulseira Bluetooth.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#071019",
+  "theme_color": "#071019",
+  "icons": [
+    {
+      "src": "/padboard-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

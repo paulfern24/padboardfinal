@@ -1,0 +1,1137 @@
+:root {
+  color-scheme: dark;
+  --bg: #071019;
+  --panel: #101c28;
+  --panel-soft: #172636;
+  --text: #eef7ff;
+  --muted: #9eb2c5;
+  --accent: #38d982;
+  --accent-2: #56a8ff;
+  --danger: #ff5d5d;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(56, 217, 130, 0.22), transparent 34rem),
+    radial-gradient(circle at bottom right, rgba(86, 168, 255, 0.18), transparent 34rem),
+    var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 1rem;
+  background: var(--panel-soft);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0.9rem 1rem;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+a {
+  color: var(--accent-2);
+}
+
+.brand-logo {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.hero-logo {
+  width: min(18rem, 62vw);
+  margin-bottom: 1rem;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: #0a1621;
+  color: var(--text);
+  padding: 0.85rem 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.court-display {
+  overflow: hidden;
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(18rem, 25rem);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  max-width: 58rem;
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 5.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.subtitle {
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panel,
+.match-card {
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+  background: rgba(16, 28, 40, 0.82);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.24);
+}
+
+.match-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+}
+
+.mode-link {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--text);
+  font-weight: 800;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap: 1rem;
+}
+
+.panel {
+  padding: 1.2rem;
+}
+
+.scoreboard {
+  grid-row: span 2;
+}
+
+.score-header,
+.video-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+.score-tools {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.compact-button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.score-header h2,
+.watch-panel h2,
+.video-header h2 {
+  margin: 0;
+}
+
+.status {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.status.ok {
+  color: var(--accent);
+}
+
+.teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.team {
+  display: grid;
+  gap: 0.3rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(160deg, rgba(56, 217, 130, 0.12), rgba(86, 168, 255, 0.1));
+  padding: 1rem;
+}
+
+.team p,
+.team span {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.team strong {
+  font-size: clamp(4rem, 13vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+}
+
+.sets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+.sets div {
+  display: grid;
+  gap: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.9rem;
+}
+
+.sets span,
+.completed-sets,
+.hint {
+  color: var(--muted);
+}
+
+.sets strong {
+  font-size: 1.35rem;
+}
+
+.actions,
+.camera-controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.primary {
+  background: var(--accent);
+  color: #061109;
+}
+
+.danger {
+  background: rgba(255, 93, 93, 0.16);
+  color: #ffb4b4;
+}
+
+.links {
+  display: grid;
+  gap: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.links a {
+  color: var(--accent-2);
+  font-weight: 800;
+}
+
+.qr {
+  width: 11rem;
+  height: 11rem;
+  margin-top: 1rem;
+  border-radius: 1rem;
+  background: white;
+  padding: 0.5rem;
+}
+
+.video-panel {
+  grid-column: 2;
+}
+
+.camera-controls {
+  grid-template-columns: 1fr 1fr;
+}
+
+.camera-controls label {
+  grid-column: 1 / -1;
+}
+
+.moment-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+}
+
+video {
+  width: 100%;
+  min-height: 14rem;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1.2rem;
+  background: #02060a;
+}
+
+.clip-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.clip-list a {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.moment-status {
+  min-height: 1.4rem;
+  margin-top: 0.6rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.moment-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+}
+
+.moment-item {
+  display: grid;
+  gap: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.75rem;
+}
+
+.moment-item span {
+  color: var(--muted);
+}
+
+.tablet-mode .app-shell {
+  width: min(1400px, calc(100% - 1.5rem));
+  padding: 1rem 0;
+}
+
+.tablet-mode .hero {
+  grid-template-columns: 1fr minmax(20rem, 28rem);
+  margin-bottom: 1rem;
+}
+
+.tablet-mode .hero h1 {
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+}
+
+.tablet-mode .grid {
+  grid-template-columns: 1fr;
+}
+
+.tablet-mode .scoreboard,
+.tablet-mode .video-panel {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.tablet-mode .watch-panel {
+  display: none;
+}
+
+.tablet-mode .teams {
+  min-height: 34vh;
+}
+
+.tablet-mode .team {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.tablet-mode .team p {
+  font-size: clamp(1.4rem, 3vw, 3rem);
+}
+
+.tablet-mode .team strong {
+  font-size: clamp(7rem, 20vw, 18rem);
+}
+
+.tablet-mode .sets strong {
+  font-size: clamp(1.8rem, 4vw, 4rem);
+}
+
+.tablet-mode .actions {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tablet-mode .actions button,
+.tablet-mode .camera-controls button,
+.tablet-mode .moment-controls button {
+  min-height: 4.5rem;
+  font-size: clamp(1rem, 2.2vw, 1.6rem);
+}
+
+.tablet-mode video {
+  max-height: 28rem;
+  object-fit: cover;
+}
+
+.court-shell {
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(56, 217, 130, 0.22), transparent 32rem),
+    radial-gradient(circle at 80% 90%, rgba(86, 168, 255, 0.2), transparent 36rem),
+    #050b12;
+}
+
+.court-waiting {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  align-content: center;
+  gap: clamp(0.9rem, 2.2vw, 1.6rem);
+  padding: clamp(1.25rem, 4vw, 4rem);
+  text-align: center;
+}
+
+.court-waiting-logo {
+  width: min(30rem, 70vw);
+}
+
+.court-waiting h1 {
+  margin: 0;
+  font-size: clamp(4rem, 14vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
+}
+
+.court-qr {
+  width: min(38vw, 21rem);
+  min-width: 16rem;
+  border-radius: 2rem;
+  background: white;
+  padding: 1rem;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.35);
+}
+
+.court-scoreboard {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  padding: clamp(0.75rem, 2.2vw, 2.4rem);
+}
+
+.court-score-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.court-score-brand {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.court-live-logo {
+  width: clamp(8rem, 14vw, 15rem);
+  opacity: 0.82;
+}
+
+.court-score-header h1 {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.2rem, 2.4vw, 2.4rem);
+  line-height: 0.95;
+}
+
+.court-meta {
+  display: grid;
+  justify-items: end;
+  gap: 0.65rem;
+}
+
+.court-timer {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.45rem 1rem;
+  font-size: clamp(1.25rem, 3vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.court-teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.75rem, 2.2vw, 2.4rem);
+  margin: clamp(0.75rem, 2.2vw, 2.4rem) 0;
+}
+
+.court-team {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid var(--border);
+  border-radius: clamp(1.2rem, 3vw, 2.5rem);
+  background: linear-gradient(160deg, rgba(56, 217, 130, 0.16), rgba(86, 168, 255, 0.12));
+  box-shadow: inset 0 0 0 0 rgba(56, 217, 130, 0);
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.court-team.serving {
+  border-color: rgba(56, 217, 130, 0.92);
+  box-shadow:
+    inset 0 0 0 0.45rem rgba(56, 217, 130, 0.18),
+    0 0 2.4rem rgba(56, 217, 130, 0.18);
+  filter: brightness(1.08);
+}
+
+.court-team.serving::before {
+  position: absolute;
+  top: clamp(0.7rem, 1.6vw, 1.3rem);
+  right: clamp(0.7rem, 1.6vw, 1.3rem);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #061109;
+  content: "SERVE";
+  font-size: clamp(0.75rem, 1.7vw, 1.25rem);
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.7rem;
+}
+
+.court-team p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.6rem, 4vw, 4rem);
+  font-weight: 900;
+}
+
+.court-team strong {
+  font-size: clamp(9rem, 28vw, 25rem);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.court-sets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.court-sets div {
+  display: grid;
+  gap: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 1.2rem;
+  padding: clamp(0.75rem, 2vw, 1.4rem);
+  text-align: center;
+}
+
+.court-sets span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.court-sets strong {
+  font-size: clamp(1.8rem, 5vw, 5rem);
+}
+
+.court-replay-flash {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 11, 18, 0.78);
+  color: #ffd166;
+  font-size: clamp(3rem, 10vw, 9rem);
+  font-weight: 1000;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.court-winner-banner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(0.6rem, 2vw, 1.4rem);
+  background:
+    radial-gradient(circle at center, rgba(56, 217, 130, 0.22), transparent 34rem),
+    rgba(5, 11, 18, 0.88);
+  padding: clamp(1rem, 4vw, 4rem);
+  text-align: center;
+}
+
+.court-winner-banner p,
+.court-winner-banner span,
+.court-winner-banner strong {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.court-winner-banner h2 {
+  max-width: 92vw;
+  margin: 0;
+  font-size: clamp(4rem, 12vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+}
+
+.court-winner-banner strong {
+  max-width: 92vw;
+  color: var(--text);
+  font-size: clamp(2.4rem, 7vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.controller-shell {
+  min-height: 100vh;
+  display: grid;
+  align-content: start;
+  padding: 1rem;
+}
+
+.controller-card {
+  display: grid;
+  gap: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: rgba(16, 28, 40, 0.88);
+  padding: 1rem;
+}
+
+.controller-ended {
+  min-height: calc(100vh - 2rem);
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.controller-ended-logo {
+  width: min(20rem, 78vw);
+}
+
+.controller-ended h1 {
+  color: var(--text);
+}
+
+.controller-ended p {
+  max-width: 24rem;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.controller-card h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 13vw, 4rem);
+  line-height: 0.95;
+}
+
+.controller-card button {
+  min-height: 4.5rem;
+  font-size: 1.05rem;
+}
+
+.controller-topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+
+.controller-score-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.language-button {
+  min-height: 4.2rem;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.team-name-editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.8rem;
+}
+
+.team-name-editor label {
+  font-size: 0.8rem;
+}
+
+.team-name-editor .match-format-label {
+  grid-column: 1 / -1;
+}
+
+.team-name-editor input,
+.team-name-editor select {
+  min-height: 3rem;
+}
+
+.name-save-button {
+  grid-column: 1 / -1;
+  min-height: 3.4rem !important;
+  background: rgba(56, 217, 130, 0.14);
+  color: var(--accent);
+}
+
+.controller-winner-message {
+  border: 1px solid rgba(56, 217, 130, 0.34);
+  border-radius: 1rem;
+  background: rgba(56, 217, 130, 0.12);
+  color: var(--accent);
+  padding: 0.9rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.apple-watch-panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.75rem;
+}
+
+.apple-watch-panel div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.apple-watch-panel strong {
+  color: var(--text);
+}
+
+.apple-watch-panel span,
+.apple-watch-panel a {
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.apple-watch-qr {
+  grid-row: span 2;
+  width: 5.8rem;
+  height: 5.8rem;
+  border-radius: 0.75rem;
+  background: white;
+  padding: 0.35rem;
+}
+
+.controller-camera-panel {
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.75rem;
+}
+
+.controller-camera-header {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.controller-camera-header div:first-child {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.controller-camera-header strong {
+  color: var(--text);
+}
+
+.controller-camera-header span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.controller-camera-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.controller-camera-actions button {
+  min-height: 3.2rem;
+}
+
+.controller-camera-preview {
+  width: 100%;
+  min-height: 8rem;
+  max-height: 13rem;
+  border: 1px solid var(--border);
+  border-radius: 0.95rem;
+  background: #02060a;
+  object-fit: cover;
+}
+
+.controller-highlight-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.controller-highlight-list a {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.controller-recording .controller-camera-preview {
+  opacity: 0.55;
+}
+
+.bluetooth-help {
+  display: grid;
+  gap: 0.25rem;
+  border: 1px solid rgba(86, 168, 255, 0.32);
+  border-radius: 1rem;
+  background: rgba(86, 168, 255, 0.08);
+  color: var(--muted);
+  padding: 0.85rem;
+}
+
+.bluetooth-help strong {
+  color: var(--accent-2);
+}
+
+.controller-buttons {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.controller-button {
+  border-radius: 1.4rem;
+  font-size: clamp(1.15rem, 7vw, 1.8rem);
+}
+
+.controller-button.team-a {
+  background: var(--accent);
+  color: #061109;
+}
+
+.controller-button.team-b {
+  background: var(--accent-2);
+  color: #06101c;
+}
+
+.controller-button.replay {
+  background: #ffd166;
+  color: #191203;
+}
+
+.controller-button.muted {
+  background: var(--panel-soft);
+}
+
+.hold-button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 93, 93, 0.36);
+  background: rgba(255, 93, 93, 0.12);
+  color: #ffb4b4;
+  min-height: 3.6rem !important;
+  touch-action: none;
+}
+
+.hold-button::before {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: rgba(255, 93, 93, 0.34);
+  content: "";
+}
+
+.hold-button.holding::before {
+  width: 100%;
+  transition: width 3s linear;
+}
+
+.hold-button:disabled {
+  cursor: wait;
+  opacity: 0.82;
+}
+
+.watch-shell {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.35rem;
+  overflow: hidden;
+  padding: 0.45rem;
+}
+
+.watch-shell h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.watch-shell p {
+  margin: 0;
+}
+
+.watch-shell .eyebrow {
+  margin: 0;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
+#watch-score {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.watch-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  min-height: 0;
+}
+
+.watch-button {
+  min-height: 0;
+  border-radius: 0.85rem;
+  font-size: clamp(1.3rem, 16vw, 2rem);
+  padding: 0.25rem;
+}
+
+.watch-button.team-a {
+  background: var(--accent);
+  color: #061109;
+}
+
+.watch-button.team-b {
+  background: var(--accent-2);
+  color: #06101c;
+}
+
+.watch-button.clip {
+  background: #ffd166;
+  color: #191203;
+}
+
+.watch-button.muted {
+  background: var(--panel-soft);
+}
+
+.watch-feedback {
+  min-height: 0.9rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.presentation-mode {
+  overflow: hidden;
+}
+
+.presentation-mode .app-shell {
+  display: grid;
+  width: 100vw;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.presentation-mode .hero,
+.presentation-mode .watch-panel,
+.presentation-mode .video-panel,
+.presentation-mode .actions,
+.presentation-mode .completed-sets {
+  display: none;
+}
+
+.presentation-mode .grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100vw;
+  min-height: 100vh;
+  gap: 0;
+}
+
+.presentation-mode .scoreboard {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border: 0;
+  border-radius: 0;
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 3rem);
+}
+
+.presentation-mode .score-header {
+  align-items: center;
+}
+
+.presentation-mode .score-header h2 {
+  font-size: clamp(2rem, 5vw, 5rem);
+}
+
+.presentation-mode .teams {
+  align-items: stretch;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 3vw, 3rem);
+  margin: clamp(1rem, 3vw, 3rem) 0;
+}
+
+.presentation-mode .team {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.presentation-mode .team p {
+  font-size: clamp(1.6rem, 4vw, 4rem);
+}
+
+.presentation-mode .team strong {
+  font-size: clamp(8rem, 28vw, 24rem);
+}
+
+.presentation-mode .team span {
+  display: none;
+}
+
+.presentation-mode .sets {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.presentation-mode .sets div {
+  text-align: center;
+}
+
+.presentation-mode .sets span {
+  font-size: clamp(1rem, 2vw, 2rem);
+}
+
+.presentation-mode .sets strong {
+  font-size: clamp(2rem, 5vw, 5rem);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .grid,
+  .teams,
+  .sets,
+  .actions,
+  .camera-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .scoreboard,
+  .video-panel {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .score-header,
+  .score-tools {
+    flex-wrap: wrap;
+  }
+
+  .presentation-mode .teams,
+  .presentation-mode .sets,
+  .court-teams,
+  .court-sets,
+  .language-grid,
+  .team-name-editor,
+  .tablet-mode .hero,
+  .tablet-mode .teams,
+  .tablet-mode .actions,
+  .moment-controls {
+    grid-template-columns: 1fr;
+  }
+}

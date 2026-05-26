@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">PadBoard mark</title>
+  <desc id="desc">PadBoard padel scoreboard icon</desc>
+  <defs>
+    <linearGradient id="markGradient" x1="24" y1="20" x2="136" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38d982"/>
+      <stop offset="1" stop-color="#56a8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="36" fill="#071019"/>
+  <rect x="22" y="22" width="116" height="116" rx="28" fill="url(#markGradient)"/>
+  <path d="M45 97V63c0-12 8-20 20-20h31c19 0 31 11 31 28s-12 29-31 29H75v17" fill="none" stroke="#071019" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47 119h72M121 42v76" fill="none" stroke="#071019" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <circle cx="122" cy="119" r="9" fill="#071019"/>
+</svg>

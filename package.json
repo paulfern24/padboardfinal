@@ -1,0 +1,12 @@
+{
+  "name": "padboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PadBoard: marcador digital de padel com QR code, telemovel e pulseira Bluetooth.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

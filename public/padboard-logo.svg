@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" role="img" aria-labelledby="title desc">
+  <title id="title">PadBoard</title>
+  <desc id="desc">PadBoard padel scoreboard logo</desc>
+  <defs>
+    <linearGradient id="markGradient" x1="24" y1="20" x2="138" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38d982"/>
+      <stop offset="1" stop-color="#56a8ff"/>
+    </linearGradient>
+    <linearGradient id="wordGradient" x1="182" y1="37" x2="581" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#eef7ff"/>
+      <stop offset="1" stop-color="#b7d3e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="620" height="160" rx="34" fill="#071019"/>
+  <g transform="translate(22 20)">
+    <rect x="0" y="0" width="120" height="120" rx="28" fill="url(#markGradient)"/>
+    <path d="M23 78V42c0-11 8-19 19-19h36c19 0 31 11 31 28s-12 29-31 29H54v17" fill="none" stroke="#071019" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 96h68M96 28v68" fill="none" stroke="#071019" stroke-width="7" stroke-linecap="round" opacity=".72"/>
+    <circle cx="98" cy="96" r="9" fill="#071019"/>
+  </g>
+  <text x="174" y="98" fill="url(#wordGradient)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="58" font-weight="900" letter-spacing="-2.5">PadBoard</text>
+  <text x="178" y="126" fill="#38d982" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="4">LIVE PADEL SCORE</text>
+</svg>
